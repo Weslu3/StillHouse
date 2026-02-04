@@ -1,0 +1,122 @@
+{
+  "info": {
+    "_postman_id": "93b23176-d4a0-46cd-b87d-c43e8c731e65",
+    "name": "Inventory API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48202406"
+  },
+  "item": [
+    {
+      "name": "http://localhost:3000/api/equipment",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/equipment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "equipment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/equipment/1 ",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/equipment/1 ",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "equipment",
+            "1 "
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/equipment/1",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"category_id\": 1,\r\n    \"brand\": \"Sony\",\r\n    \"model\": \"A7III Final Test\",\r\n    \"type\": \"Mirrorless\",\r\n    \"status\": \"Rented\",\r\n    \"date_purchased\": \"2024-01-01\",\r\n    \"unit_cost\": 50000,\r\n    \"daily_rental_rate\": 1500\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/equipment/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "equipment",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3000/api/equipment",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"category_id\": 1,\r\n    \"brand\": \"Sony\",\r\n    \"model\": \"A7III Final Test\",\r\n    \"type\": \"Mirrorless\",\r\n    \"status\": \"Available\",\r\n    \"date_purchased\": \"2024-01-01\",\r\n    \"unit_cost\": 50000,\r\n    \"daily_rental_rate\": 1500\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/equipment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "equipment"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
