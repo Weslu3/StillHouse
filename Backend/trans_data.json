@@ -1,0 +1,57 @@
+[
+  {
+    "transaction_id": "1001",
+    "customer_id": 1,
+    "transaction_date": "2025-06-01T08:00:00.000Z",
+    "payment_method": "gcash",
+    "payment_status": "Paid",
+    "security_deposit": "0.00",
+    "balance": "0.00",
+    "rental_status": "Completed",
+    "created_by": null
+  },
+  {
+    "transaction_id": "1002",
+    "customer_id": 1,
+    "transaction_date": "2025-06-01T08:00:00.000Z",
+    "payment_method": "gcash",
+    "payment_status": "Paid",
+    "security_deposit": "0.00",
+    "balance": "0.00",
+    "rental_status": "Completed",
+    "created_by": null
+  },
+  {
+    "transaction_id": "1003",
+    "customer_id": 1,
+    "transaction_date": "2025-06-02T08:00:00.000Z",
+    "payment_method": "bank transfer",
+    "payment_status": "Paid",
+    "security_deposit": "0.00",
+    "balance": "0.00",
+    "rental_status": "Completed",
+    "created_by": null
+  },
+  {
+    "transaction_id": "1004",
+    "customer_id": 1,
+    "transaction_date": "2025-06-02T08:00:00.000Z",
+    "payment_method": "gcash",
+    "payment_status": "Paid",
+    "security_deposit": "0.00",
+    "balance": "0.00",
+    "rental_status": "Completed",
+    "created_by": null
+  },
+  {
+    "transaction_id": "1005",
+    "customer_id": 1,
+    "transaction_date": "2025-06-03T08:00:00.000Z",
+    "payment_method": "gcash",
+    "payment_status": "Paid",
+    "security_deposit": "0.00",
+    "balance": "0.00",
+    "rental_status": "Completed",
+    "created_by": null
+  }
+]

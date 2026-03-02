@@ -1,0 +1,62 @@
+[
+  {
+    "unit_id": 1,
+    "category_id": 1,
+    "brand": "Canon",
+    "model": "80d",
+    "type": "Body",
+    "status": "Available",
+    "date_purchased": "2024-12-31T08:00:00.000Z",
+    "unit_cost": "0.00",
+    "daily_rental_fee": null,
+    "daily_rental_rate": "500.00"
+  },
+  {
+    "unit_id": 2,
+    "category_id": 1,
+    "brand": "Canon",
+    "model": "m50 mark ii",
+    "type": "Body",
+    "status": "Available",
+    "date_purchased": "2024-12-31T08:00:00.000Z",
+    "unit_cost": "0.00",
+    "daily_rental_fee": null,
+    "daily_rental_rate": "500.00"
+  },
+  {
+    "unit_id": 3,
+    "category_id": 1,
+    "brand": "DJI",
+    "model": "mini 2 se",
+    "type": "Drone",
+    "status": "Available",
+    "date_purchased": "2024-12-31T08:00:00.000Z",
+    "unit_cost": "0.00",
+    "daily_rental_fee": null,
+    "daily_rental_rate": "550.00"
+  },
+  {
+    "unit_id": 4,
+    "category_id": 1,
+    "brand": "Instax",
+    "model": "wide printer",
+    "type": "Printer",
+    "status": "Available",
+    "date_purchased": "2024-12-31T08:00:00.000Z",
+    "unit_cost": "0.00",
+    "daily_rental_fee": null,
+    "daily_rental_rate": "1450.00"
+  },
+  {
+    "unit_id": 5,
+    "category_id": 1,
+    "brand": "Canon",
+    "model": "m50 mark i",
+    "type": "Body",
+    "status": "Available",
+    "date_purchased": "2024-12-31T08:00:00.000Z",
+    "unit_cost": "0.00",
+    "daily_rental_fee": null,
+    "daily_rental_rate": "500.00"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "ts": {
+    "transactions": [
+      {
+        "date": "Mar 01, 2026",
+        "name": "juan dela cruz",
+        "model": "m50 mark ii",
+        "addOns": "",
+        "daily": null,
+        "total": "0.00",
+        "days": 9
+      },
+      {
+        "date": "Jul 15, 2025",
+        "name": "Walk-in Customer",
+        "model": "80d",
+        "addOns": "75-300mm, tripod",
+        "daily": null,
+        "total": "800.00",
+        "days": 0
+      },
+      {
+        "date": "Jun 30, 2025",
+        "name": "Walk-in Customer",
+        "model": "m50 mark ii",
+        "addOns": "mic, 50mm",
+        "daily": null,
+        "total": "2750.00",
+        "days": 4
+      },
+      {
+        "date": "Jun 13, 2025",
+        "name": "Walk-in Customer",
+        "model": "m50 mark ii",
+        "addOns": "tripod, 55-200mm",
+        "daily": null,
+        "total": "4900.00",
+        "days": 6
+      },
+      {
+        "date": "Jun 03, 2025",
+        "name": "Walk-in Customer",
+        "model": "80d",
+        "addOns": "None",
+        "daily": null,
+        "total": "1350.00",
+        "days": 2
+      }
+    ],
+    "rentals": [
+      {
+        "unit": 2,
+        "model": "m50 mark ii",
+        "renter": "juan dela cruz",
+        "status": "Half Payment",
+        "balance": "6500.00"
+      }
+    ]
+  },
+  "es": {
+    "camera_count": "3",
+    "accessory_count": "5",
+    "lens_count": "4",
+    "tripod_count": 0,
+    "rental_count": 10
+  },
+  "ea": [
+    {
+      "unit_id": 1,
+      "brand": "Canon",
+      "model": "80d",
+      "type": "Body",
+      "unit_cost": "0.00",
+      "purchase_date": "2024-12-31T08:00:00.000Z",
+      "status": "Available"
+    },
+    {
+      "unit_id": 2,
+      "brand": "Canon",
+      "model": "m50 mark ii",
+      "type": "Body",
+      "unit_cost": "0.00",
+      "purchase_date": "2024-12-31T08:00:00.000Z",
+      "status": "Available"
+    },
+    {
+      "unit_id": 5,
+      "brand": "Canon",
+      "model": "m50 mark i",
+      "type": "Body",
+      "unit_cost": "0.00",
+      "purchase_date": "2024-12-31T08:00:00.000Z",
+      "status": "Available"
+    }
+  ]
+}
