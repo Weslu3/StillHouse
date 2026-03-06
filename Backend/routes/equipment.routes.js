@@ -26,6 +26,9 @@ router.get('/:category', verifyToken, async (req, res) => {
 // Create
 router.post('/', verifyToken, async (req, res) => {
     try {
+        if (req.user.role !== 'owner') {
+            return res.status(403).json({ error: "Access denied. Owners only." });
+        }
         const newId = await Equipment.create(req.body);
         res.json({ message: "Equipment added", id: newId });
     } catch (error) {
@@ -36,6 +39,9 @@ router.post('/', verifyToken, async (req, res) => {
 // Update
 router.put('/:id', verifyToken, async (req, res) => {
     try {
+        if (req.user.role !== 'owner') {
+            return res.status(403).json({ error: "Access denied. Owners only." });
+        }
         await Equipment.update(req.params.id, req.body);
         res.json({ message: "Equipment updated" });
     } catch (error) {
@@ -46,6 +52,9 @@ router.put('/:id', verifyToken, async (req, res) => {
 // Delete
 router.delete('/:id', verifyToken, async (req, res) => {
     try {
+        if (req.user.role !== 'owner') {
+            return res.status(403).json({ error: "Access denied. Owners only." });
+        }
         await Equipment.delete(req.params.id);
         res.json({ message: "Equipment deleted" });
     } catch (error) {

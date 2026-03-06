@@ -5,37 +5,49 @@
         <div class="left-card">
           <div class="left-head">
             <div class="left-head-row">
-              <button class="back-btn" type="button" @click="$emit('back')">🡨</button>
+              <button class="back-btn" type="button" @click="$emit('back')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
               <div class="cat-title">{{ categoryLabel }}</div>
 
               <div class="menu-wrap" @click.stop>
-                <button class="menu-btn" type="button" @click="menuOpen = !menuOpen">▾</button>
+                <button class="menu-btn" type="button" @click="menuOpen = !menuOpen">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
 
                 <div class="menu" :class="{ hidden: !menuOpen }">
-                  <button class="menu-item" type="button" @click="menuOpen=false; openAddItem()">
-                    <span class="mi-ic">＋</span>
+                  <button v-if="userRole === 'owner'" class="menu-item" type="button" @click="menuOpen=false; openAddItem()">
+                    <span class="mi-ic">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </span>
                     <span>Add New Item</span>
                   </button>
 
                   <button
+                    v-if="userRole === 'owner'"
                     class="menu-item"
                     type="button"
                     :disabled="!activeItem"
                     @click="menuOpen=false; openEditItem()"
                   >
-                    <span class="mi-ic">✎</span>
+                    <span class="mi-ic">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </span>
                     <span>Edit Item</span>
                   </button>
 
                   <div class="menu-sep"></div>
 
                   <button
+                    v-if="userRole === 'owner'"
                     class="menu-item danger"
                     type="button"
                     :disabled="!activeItem"
                     @click="menuOpen=false; openDeleteItem()"
                   >
-                    <span class="mi-ic">🗑</span>
+                    <span class="mi-ic">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    </span>
                     <span>Delete Item</span>
                   </button>
                 </div>
@@ -118,7 +130,7 @@
           </div>
           <div class="divider"></div>
           <div class="stats-grid">
-            <div><div class="k">Date Purchased</div><div class="v">{{ activeItem?.info?.purchased || '' }}</div></div>
+            <div><div class="k">Date Purchased</div><div class="v">{{ formatMonthYear(activeItem?.info?.purchased) }}</div></div>
             <div><div class="k">Rentals Completed</div><div class="v">{{ rentalsCompleted }}</div></div>
             <div><div class="k">Total Days Rented</div><div class="v">{{ totalDaysRented }}</div></div>
             <div><div class="k">Rental Price</div><div class="v">{{ activeItem?.info?.price || '' }}</div></div>
@@ -131,7 +143,7 @@
               <div class="card-title">Maintenance Record</div>
               <p class="maint-cost-sub">Total Maintenance Cost: ₱{{ (totalMaintCost || 0).toLocaleString() }}</p>
             </div>
-            <button class="btn primary dark-maint" @click="openMaintModal">
+            <button v-if="userRole === 'owner'" class="btn primary dark-maint" @click="openMaintModal">
               <img src="/icons/add.png" alt="" class="btn-custom-icon" /> 
               Add Record
             </button>
@@ -148,11 +160,15 @@
                   <div v-if="m.partsReplaced" class="m-parts">Parts: {{ m.partsReplaced }}</div>
                 </div>
                 <div class="m-desc">{{ m.description }}</div>
-                <div class="m-actions-cell">
+                 <div class="m-actions-cell">
                    <div class="m-cost">₱{{ (m.cost || 0).toLocaleString() }}</div>
-                   <div class="m-record-btns">
-                      <button class="m-edit-btn" title="Edit Record" @click="openEditMaint(m)">✎</button>
-                      <button class="m-delete-btn" title="Delete Record" @click="deleteMaintRecord(m.id)">🗑</button>
+                   <div v-if="userRole === 'owner'" class="m-record-btns">
+                      <button class="m-edit-btn" title="Edit Record" @click="openEditMaint(m)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <button class="m-delete-btn" title="Delete Record" @click="deleteMaintRecord(m.id)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                      </button>
                    </div>
                 </div>
               </div>
@@ -206,6 +222,7 @@
       </section>
     </div>
 
+    <!-- MAINTENANCE MODAL -->
     <div class="inv-modal" :class="{ hidden: !maintModal.open }">
       <div class="inv-modal-overlay" @click="closeMaintModal"></div>
       <div class="inv-modal-card maintenance-card" role="dialog">
@@ -216,7 +233,9 @@
             </div>
             <p class="modal-subtitle">Record maintenance activities and schedule next service</p>
           </div>
-          <button class="modal-x" type="button" @click="closeMaintModal">✕</button>
+          <button class="modal-x" type="button" @click="closeMaintModal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
         <form class="modal-body" @submit.prevent="saveMaintenance">
           <div class="maint-item-preview">
@@ -258,12 +277,15 @@
       </div>
     </div>
 
+    <!-- ADD / EDIT ITEM MODAL -->
     <div class="inv-modal" :class="{ hidden: !itemModal.open }">
       <div class="inv-modal-overlay" @click="closeItemModal"></div>
       <div class="inv-modal-card" role="dialog">
         <div class="modal-head">
           <h3>{{ itemModal.mode === 'add' ? 'Add New' : 'Edit' }} {{ labelSingular }}</h3>
-          <button class="modal-x" type="button" @click="closeItemModal">✕</button>
+          <button class="modal-x" type="button" @click="closeItemModal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
         <form class="modal-body" @submit.prevent="saveItem">
           <div class="modal-layout">
@@ -298,7 +320,15 @@
                     <option>Retired</option>
                   </select>
                 </div>
-                <div class="field"><label>Date Purchased</label><input class="global-input" v-model.trim="form.purchased" required /></div>
+                <div class="field">
+                  <label>Date Purchased</label>
+                  <input
+                    class="global-input"
+                    type="month"
+                    v-model="form.purchased"
+                    required
+                  />
+                </div>
                 <div class="field"><label>Rental Price</label><input class="global-input" v-model.number="form.pricePerDay" type="number" required /></div>
               </div>
               <div class="modal-actions">
@@ -311,12 +341,15 @@
       </div>
     </div>
 
+    <!-- DELETE CONFIRM MODAL -->
     <div class="inv-modal" :class="{ hidden: !deleteOpen }">
       <div class="inv-modal-overlay" @click="closeDelete"></div>
       <div class="inv-modal-card inv-modal-card-sm" role="dialog">
         <div class="modal-head">
           <h3>Delete {{ labelSingular }}</h3>
-          <button class="modal-x" type="button" @click="closeDelete">✕</button>
+          <button class="modal-x" type="button" @click="closeDelete">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
         <div class="modal-body">
           <p>Are you sure you want to delete this item? This action cannot be undone.</p>
@@ -336,6 +369,8 @@ import { getItems, addInventoryItem, updateInventoryItem, deleteInventoryItem, g
 
 const props = defineProps({ category: { type: String, default: 'cameras' } })
 const emit = defineEmits(['back'])
+
+const userRole = ref(localStorage.getItem('role') || 'admin')
 
 /* State Management */
 const currentTab = ref('details')
@@ -389,7 +424,6 @@ async function loadData() {
     if (!activeId.value || !itemsList.value.find(x => x.id === activeId.value)) {
       activeId.value = itemsList.value[0].id
     }
-    // Fetch maintenance for active item immediately
     if (activeId.value) await loadMaintenance(activeId.value)
   } else {
     activeId.value = null
@@ -424,9 +458,6 @@ async function select(id) {
 const maintModal = reactive({ open: false, mode: 'add', editId: null })
 const maintForm = reactive({ type: 'Preventative', cost: 0, technician: '', description: '', partsReplaced: '' })
 
-/**
- * UPDATED: Dynamic sum of all maintenance costs for activeItem
- */
 const totalMaintCost = computed(() => {
   if (!activeItem.value?.maintenance) return 0
   return activeItem.value.maintenance.reduce((sum, m) => sum + (Number(m.cost) || 0), 0)
@@ -456,20 +487,56 @@ function closeMaintModal() { maintModal.open = false }
 
 async function saveMaintenance() {
   if (!activeItem.value) return
-
   const payload = { ...maintForm, equipment_id: activeId.value }
-
   if (maintModal.mode === 'edit') {
     await updateMaintenanceRecord(maintModal.editId, payload)
   } else {
     await addMaintenanceRecord(payload)
   }
-
   await loadMaintenance(activeId.value)
   closeMaintModal()
 }
 
 /* UI Helpers */
+function formatMonthYear(dateStr) {
+  if (!dateStr) return '';
+  if (dateStr.match(/^\d{4}-\d{2}$/)) {
+    const [y, m] = dateStr.split('-');
+    const d = new Date(y, parseInt(m)-1);
+    return d.toLocaleString('default', { month: 'long', year: 'numeric' });
+  }
+  if (dateStr.includes('/')) {
+    const parts = dateStr.split('/');
+    if (parts.length === 3) {
+      const d = new Date(parts[2], parseInt(parts[0])-1);
+      return d.toLocaleString('default', { month: 'long', year: 'numeric' });
+    }
+  }
+  const ts = Date.parse(dateStr);
+  if (!isNaN(ts)) {
+    const d = new Date(ts);
+    return d.toLocaleString('default', { month: 'long', year: 'numeric' });
+  }
+  return dateStr;
+}
+
+function parseToMonthInput(dateStr) {
+  if (!dateStr) return '';
+  if (dateStr.match(/^\d{4}-\d{2}$/)) return dateStr;
+  if (dateStr.includes('/')) {
+    const parts = dateStr.split('/');
+    if (parts.length === 3) {
+      return `${parts[2]}-${parts[0].padStart(2, '0')}`;
+    }
+  }
+  // Try to parse textual dates like "March 2018" just in case they were typed that way in the original DB
+  const ts = Date.parse(dateStr);
+  if (!isNaN(ts)) {
+    const date = new Date(ts);
+    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;
+  }
+  return dateStr;
+}
 const fallbackIcon = '/vite.svg'
 function badgeClass(status) {
   const s = (status || '').toLowerCase()
@@ -526,13 +593,16 @@ const form = reactive({ icon:'', unitNo:'', brand:'', name:'', sub:'', type:'', 
 
 function openAddItem(){ 
   itemModal.open=true; itemModal.mode='add'; 
-  Object.assign(form, {icon:'', unitNo:'', brand:'', name:'', sub:'', type:'', status:'Available', purchased:'', pricePerDay: null})
+  const now = new Date();
+  const defaultMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  Object.assign(form, {icon:'', unitNo:'', brand:'', name:'', sub:'', type:'', status:'Available', purchased: defaultMonth, pricePerDay: null})
 }
 function openEditItem(){
   if(!activeItem.value) return
   itemModal.open=true; itemModal.mode='edit'; itemModal.editId=activeId.value
   const it = activeItem.value
-  Object.assign(form, { icon: it.icon, unitNo: it.info.unitNo, brand: it.info.brand, name: it.name, sub: it.sub, type: it.info.type, status: it.status, purchased: it.info.purchased, pricePerDay: parseInt(String(it.info.price).replace(/\D/g,'')) })
+  const purchasedVal = parseToMonthInput(it.info.purchased) || ''
+  Object.assign(form, { icon: it.icon, unitNo: it.info.unitNo, brand: it.info.brand, name: it.name, sub: it.sub, type: it.info.type, status: it.status, purchased: purchasedVal, pricePerDay: parseInt(String(it.info.price).replace(/\D/g,'')) })
 }
 function closeItemModal(){ itemModal.open = false }
 function onPhoto(e){
@@ -541,6 +611,7 @@ function onPhoto(e){
 }
 async function saveItem(){
   const mappedType = DB_TYPE_MAP[selectedCategory.value] || 'Body';
+  const purchasedFormatted = form.purchased ? String(form.purchased) : '';
   const payload = { 
     icon: form.icon, 
     name: form.name, 
@@ -550,7 +621,7 @@ async function saveItem(){
       unitNo: form.unitNo, 
       brand: form.brand, 
       type: mappedType, 
-      purchased: form.purchased, 
+      purchased: purchasedFormatted,
       pricePerDay: form.pricePerDay,
       name: form.name,
       status: form.status
@@ -572,7 +643,13 @@ async function confirmDelete(){
 </script>
 
 <style scoped>
-/* Maintenance Record Table Update */
+/* Font alignment */
+.view-items-page,
+.view-items-page * {
+  font-family: inherit;
+}
+
+/* Maintenance Record Table */
 .m-parts {
   font-size: 11px;
   color: #64748b;
@@ -595,14 +672,62 @@ async function confirmDelete(){
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 14px;
   padding: 4px;
   border-radius: 4px;
   transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
 }
 
 .m-edit-btn:hover { background: #f1f5f9; color: #1670ff; }
 .m-delete-btn:hover { background: #fee2e2; color: #ef4444; }
+
+/* Back button */
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.back-btn:hover { color: #1e293b; }
+
+/* Menu button */
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.menu-btn:hover { color: #1e293b; }
+
+/* Modal close button */
+.modal-x {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.modal-x:hover { color: #ef4444; }
 
 /* Control Row (Search & Filter) */
 .controls-row {
@@ -627,6 +752,7 @@ async function confirmDelete(){
   font-size: 11px;
   outline: none;
   transition: border-color 0.2s;
+  font-family: inherit;
 }
 
 .search-ic {
@@ -659,6 +785,7 @@ async function confirmDelete(){
   cursor: pointer;
   width: 100px;
   padding-right: 4px;
+  font-family: inherit;
 }
 
 .filter-ic {
@@ -672,9 +799,10 @@ async function confirmDelete(){
   color: #94a3b8;
   margin-top: 12px;
   padding-left: 4px;
+  font-family: inherit;
 }
 
-/* Tabs and Layout */
+/* Tabs */
 .tabs-nav {
   display: flex;
   gap: 10px;
@@ -693,6 +821,7 @@ async function confirmDelete(){
   font-weight: 600;
   color: #666;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .tabs-nav button.active {
@@ -716,12 +845,14 @@ async function confirmDelete(){
   display: flex;
   align-items: center;
   gap: 8px;
+  font-family: inherit;
 }
 
 .maint-cost-sub {
   color: #64748b;
   font-size: 0.9rem;
   margin-top: 4px;
+  font-family: inherit;
 }
 
 .maint-item-preview {
@@ -729,6 +860,7 @@ async function confirmDelete(){
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 20px;
+  font-family: inherit;
 }
 
 .btn-custom-icon {
@@ -742,11 +874,11 @@ async function confirmDelete(){
 .maint-table { border: 1px solid #eee; border-radius: 10px; overflow: hidden; }
 .maint-row { display: grid; grid-template-columns: 150px 1fr 100px; padding: 12px 16px; border-bottom: 1px solid #eee; align-items: center; }
 .maint-row:last-child { border-bottom: none; }
-.m-cost { color: #1670ff; font-weight: 600; text-align: right; }
+.m-cost { color: #1670ff; font-weight: 600; text-align: right; font-family: inherit; }
 
-/* Calendar Styles */
+/* Calendar */
 .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-.cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: #999; margin-bottom: 10px; }
+.cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: #999; margin-bottom: 10px; font-family: inherit; }
 .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 .full-width { grid-column: span 2; }
 
@@ -761,6 +893,7 @@ async function confirmDelete(){
   position: relative;
   border-radius: 50%;
   cursor: pointer;
+  font-family: inherit;
 }
 
 .view-items-page .cal-day.muted { color: #c9c9c9; cursor: default; }
@@ -785,6 +918,15 @@ async function confirmDelete(){
 
 .view-items-page .cal-day.selected.has-order::after {
   background: #fff;
+}
+
+/* mi-ic alignment for SVG icons in menu */
+.mi-ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
 }
 </style>
 

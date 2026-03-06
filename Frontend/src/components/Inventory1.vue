@@ -15,7 +15,7 @@
           <div class="panel-title">Categories</div>
 
           <div class="panel-controls">
-            <button class="btn primary" @click="openCategoryModal">
+            <button v-if="userRole === 'owner'" class="btn primary" @click="openCategoryModal">
               <span class="btn-plus">+</span>
               Add New
             </button>
@@ -67,7 +67,9 @@
       <div class="cat-card" role="dialog" aria-modal="true">
         <div class="cat-head">
           <h3 class="cat-title">Add New Category</h3>
-          <button class="cat-x" type="button" @click="closeCategoryModal">✕</button>
+          <button class="cat-x" type="button" @click="closeCategoryModal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
 
         <form class="cat-body" @submit.prevent="saveCategory">
@@ -133,6 +135,7 @@
 import { computed, reactive, ref } from 'vue'
 import InventoryPage from './Inventory2.vue'
 
+const userRole = ref(localStorage.getItem('role') || 'admin')
 const mode = ref('categories')
 const category = ref('cameras')
 const q = ref('')
@@ -228,7 +231,7 @@ function saveCategory() {
   --inv-danger: #ef4444;
 }
 
-.page { background: var(--inv-bg); min-height: 100vh; overflow-y: auto; }
+.page { background: var(--inv-bg); min-height: 100vh; overflow-y: auto; font-family: inherit; }
 .content { padding: 26px 34px; }
 
 .topbar {
@@ -239,7 +242,7 @@ function saveCategory() {
   margin-bottom: 25px;
 }
 
-.h1 { margin:0; font-size: 29px; font-weight: 700; color: var(--inv-text); }
+.h1 { margin:0; font-size: 29px; font-weight: 700; color: var(--inv-text); font-family: inherit; }
 
 .search-wrap { position: relative; width: 300px; }
 .search-wrap input.search-input-override {
@@ -249,6 +252,7 @@ function saveCategory() {
   border: 1px solid #e5e7eb;
   background: white;
   outline: none;
+  font-family: inherit;
 }
 .search-ic {
   position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
@@ -260,20 +264,20 @@ function saveCategory() {
 /* Panel */
 .panel { background: var(--inv-panel); border: 1px solid var(--inv-border); border-radius: 12px; box-shadow: var(--inv-shadow); overflow: hidden; }
 .panel-head { display:flex; align-items:center; justify-content:space-between; padding: 12px 20px; background: #fff; }
-.panel-title { font-size: 20px; font-weight: 600; color: #2a2a2a; }
+.panel-title { font-size: 20px; font-weight: 600; color: #2a2a2a; font-family: inherit; }
 .panel-controls { display: flex; gap: 10px; align-items: center; }
 
 /* Buttons */
-.btn { display:inline-flex; align-items:center; gap: 8px; height: 32px; border-radius: 8px; border: 0; padding: 0 14px; cursor:pointer; font-weight: 500; font-size: 14px; transition: all 0.2s; }
+.btn { display:inline-flex; align-items:center; gap: 8px; height: 32px; border-radius: 8px; border: 0; padding: 0 14px; cursor:pointer; font-weight: 500; font-size: 14px; transition: all 0.2s; font-family: inherit; }
 .btn.primary { background: #1670ff; color: #fff; }
 .btn.primary:hover { background: #005ae2; }
 
 .btn-white { 
   background: #ffffff; 
-  /* Using a specific red and soft red border to match your screenshot */
   color: #ff4d4f; 
   border: 1px solid #ffccc7; 
   transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 .btn-white:hover:not(:disabled) { 
@@ -288,22 +292,16 @@ function saveCategory() {
   filter: grayscale(1);
 }
 
-/* Sizing for the SVG icon to keep it aligned with text */
 .btn-trash-svg {
   width: 16px;
   height: 16px;
   margin-right: 4px;
 }
 
-/* Original Add New button styling remains unchanged */
-.btn.primary { 
-  background: #1670ff; 
-  color: #fff; 
-}
 .btn-plus, .btn-trash { font-size: 16px; line-height: 1; }
 .btn-plus { background: rgba(255,255,255,.18); width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; }
 
-.btn.ghost { background: #fff; color: #ff2828; border: 1px solid var(--inv-border); }
+.btn.ghost { background: #fff; color: #ff2828; border: 1px solid var(--inv-border); font-family: inherit; }
 
 /* Rows */
 .rows { border-top: 1px solid var(--inv-border); }
@@ -317,27 +315,29 @@ function saveCategory() {
 .cat-ic { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--inv-border); background: #f4f4f4; display:grid; place-items:center; flex: 0 0 auto; }
 .cat-img { width: 30px; height: 30px; object-fit: contain; }
 .text { min-width:0; }
-.name { margin:0; font-size: 16px; font-weight: 600; color: var(--inv-text); }
-.desc { margin: 2px 0 0 0; font-size: 13px; color: var(--inv-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 70ch; }
+.name { margin:0; font-size: 16px; font-weight: 600; color: var(--inv-text); font-family: inherit; }
+.desc { margin: 2px 0 0 0; font-size: 13px; color: var(--inv-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 70ch; font-family: inherit; }
 
-.view { height: 25px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--inv-border); background: #fff; font-size: 12px; font-weight: 500; color: #333; cursor:pointer; }
+.view { height: 25px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--inv-border); background: #fff; font-size: 12px; font-weight: 500; color: #333; cursor:pointer; font-family: inherit; }
 .chev { opacity:.7; font-weight: 900; font-size: 14px; margin-left: 8px; }
-.no-results { padding: 40px; text-align: center; color: var(--inv-muted); font-size: 14px; }
+.no-results { padding: 40px; text-align: center; color: var(--inv-muted); font-size: 14px; font-family: inherit; }
 
-/* Modal Styles Remain Original */
+/* Modal */
 .cat-modal.hidden { display:none; }
 .cat-modal { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
 .cat-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); }
-.cat-card { margin: 40px auto; position: relative; width: min(860px, calc(100% - 32px)); background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.18); overflow: hidden; }
+.cat-card { margin: 40px auto; position: relative; width: min(860px, calc(100% - 32px)); background: #fff; border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.18); overflow: hidden; font-family: inherit; }
 .cat-head { display:flex; align-items:center; justify-content:space-between; padding: 14px 16px; border-bottom: 1px solid var(--inv-border); }
-.cat-title { margin:0; font-size: 16px; font-weight: 800; color: #222; }
+.cat-title { margin:0; font-size: 16px; font-weight: 800; color: #222; font-family: inherit; }
+.cat-x { background: none; border: none; cursor: pointer; color: #94a3b8; display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 6px; transition: color 0.2s; }
+.cat-x:hover { color: #ef4444; }
 .cat-body { padding: 16px; }
 .cat-layout { display:grid; grid-template-columns: 260px 1fr; gap: 16px; }
 .cat-icon-pane { border: 1px solid var(--inv-border); border-radius: 12px; padding: 12px; background: #fafafa; }
 .cat-icon-box { height: 180px; border-radius: 12px; border: 1px solid var(--inv-border); background: #fff; display:grid; place-items:center; overflow:hidden; }
 .cat-icon-box img { width: 100%; height: 100%; object-fit: cover; }
 .cat-fields .field { display:flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.cat-fields label { font-size: 12px; color: #555; font-weight: 600; }
+.cat-fields label { font-size: 12px; color: #555; font-weight: 600; font-family: inherit; }
 
 .cat-actions { margin-top: 12px; display:flex; justify-content:flex-end; gap: 10px; }
 

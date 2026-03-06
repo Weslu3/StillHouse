@@ -16,6 +16,11 @@ export async function getItems(category) {
 
     // Map the database rows to the structure the frontend expects
     return data.map(dbItem => {
+      
+      // MAGIC CODE with Safety Check: Gagawin niyang "ID#001"
+      const safeId = dbItem.unit_id ? dbItem.unit_id : 0; 
+      const formattedId = "ID#" + String(safeId).padStart(3, '0');
+
       return {
         id: dbItem.unit_id,
         name: dbItem.model,
@@ -23,7 +28,7 @@ export async function getItems(category) {
         status: dbItem.status,
         icon: '', // Optionally map an icon if stored
         info: {
-          unitNo: dbItem.unit_id,
+          unitNo: formattedId,
           brand: dbItem.brand,
           model: dbItem.model,
           type: dbItem.type,

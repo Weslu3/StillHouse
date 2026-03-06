@@ -47,9 +47,9 @@ const Transaction = {
                 c.full_name AS name,
                 e.model AS model,
                 ti.add_ons AS addOns,
-                e.daily_rental_rate AS daily,
+                e.unit_cost AS daily,
                 ti.total_cost AS total,
-                DATEDIFF(ti.end_date, ti.start_date) AS days
+                DATEDIFF(ti.end_date, ti.start_date) + 1 AS days
             FROM transactions t
             JOIN customers c ON t.customer_id = c.customer_id
             JOIN transaction_items ti ON t.transaction_id = ti.transaction_id
@@ -60,11 +60,13 @@ const Transaction = {
         // Query 2: Active Rentals
         const queryRentals = `
             SELECT 
+                t.transaction_id AS id,
                 e.unit_id AS unit,
                 e.model AS model,
                 c.full_name AS renter,
                 t.payment_status AS status,
-                t.balance AS balance
+                t.balance AS balance,
+                ti.end_date AS dueDate
             FROM transactions t
             JOIN customers c ON t.customer_id = c.customer_id
             JOIN transaction_items ti ON t.transaction_id = ti.transaction_id
@@ -91,9 +93,9 @@ const Transaction = {
                 c.full_name AS name,
                 e.model AS model,
                 ti.add_ons AS addons,
-                e.daily_rental_rate AS fee,
+                e.unit_cost AS fee,
                 ti.total_cost AS total,
-                DATEDIFF(ti.end_date, ti.start_date) AS days,
+                DATEDIFF(ti.end_date, ti.start_date) + 1 AS days,
                 DATE_FORMAT(ti.start_date, '%Y-%m-%d') as start,
                 DATE_FORMAT(ti.end_date, '%Y-%m-%d') as end,
                 t.payment_method as method,
@@ -101,11 +103,13 @@ const Transaction = {
                 t.balance as balance,
                 t.payment_status as status,
                 'N/A' as accountNo,
-                'N/A' as refNo
+                'N/A' as refNo,
+                u.username AS inputBy
             FROM transactions t
             JOIN customers c ON t.customer_id = c.customer_id
             JOIN transaction_items ti ON t.transaction_id = ti.transaction_id
             JOIN equipment e ON ti.equipment_id = e.unit_id
+            LEFT JOIN users u ON t.created_by = u.user_id
             ORDER BY t.transaction_date DESC`;
 
         const [rows] = await db.execute(query);

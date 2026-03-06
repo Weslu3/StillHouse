@@ -10,9 +10,10 @@ async function seed() {
         console.log("Connected to database.");
 
         const users = [
-            { username: 'admin1', password: 'Admin@stillhouse1' },
-            { username: 'admin2', password: 'Admin@stillhouse2' },
-            { username: 'admin3', password: 'Admin@stillhouse3' }
+            { username: 'owner', password: 'Owner@stillhouse1', role: 'owner' },
+            { username: 'admin1', password: 'Admin@stillhouse1', role: 'admin' },
+            { username: 'admin2', password: 'Admin@stillhouse2', role: 'admin' },
+            { username: 'admin3', password: 'Admin@stillhouse3', role: 'admin' }
         ];
 
         for (const user of users) {
@@ -21,8 +22,8 @@ async function seed() {
             if (existingUser) {
                 console.log(`User ${user.username} already exists. Skipping.`);
             } else {
-                await User.create(user.username, user.password);
-                console.log(`Created user: ${user.username}`);
+                await User.create(user.username, user.password, user.role);
+                console.log(`Created ${user.role} user: ${user.username}`);
             }
         }
         console.log("Seeding complete!");

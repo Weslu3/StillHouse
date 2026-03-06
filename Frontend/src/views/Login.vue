@@ -89,6 +89,7 @@
             // SAVE TO LOCALSTORAGE
             localStorage.setItem('currentUser', username.value); 
             localStorage.setItem('token', data.token); // Save the JWT token
+            localStorage.setItem('role', data.user.role); // Save the role
             
             console.log("Login successful for:", username.value);
             

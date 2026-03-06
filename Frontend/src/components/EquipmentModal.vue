@@ -9,7 +9,7 @@
       <div class="info-grid">
         <div class="info-group">
           <label>Unit No.</label>
-          <div class="unit-id">{{ unitData.unit }}</div>
+          <div class="unit-id">{{ unitData.unit_id || unitData.unit }}</div>
         </div>
         <div class="info-group">
           <label>Brand</label>

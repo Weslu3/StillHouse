@@ -27,6 +27,7 @@ router.post('/add', verifyToken, async (req, res) => {
             payment_method,
             model,        // Frontend sends "Model" name
             add_ons,
+            fee,
             payment_status = 'Paid',
             security_deposit = 0,
             balance = 0
@@ -62,7 +63,8 @@ router.post('/add', verifyToken, async (req, res) => {
             equipment_id,
             start_date,
             end_date,
-            add_ons
+            add_ons,
+            fee
         });
 
         res.status(201).json({
@@ -80,6 +82,9 @@ router.post('/add', verifyToken, async (req, res) => {
 // UPDATE transaction (payment & status)
 router.put('/:id', verifyToken, async (req, res) => {
     try {
+        if (req.user.role !== 'owner' && req.user.role !== 'admin') {
+            return res.status(403).json({ error: "Access denied." });
+        }
         await Transaction.updatePayment(req.params.id, req.body);
         res.json({ message: "Transaction updated successfully" });
     } catch (error) {
@@ -91,6 +96,9 @@ router.put('/:id', verifyToken, async (req, res) => {
 // DELETE transaction
 router.delete('/:id', verifyToken, async (req, res) => {
     try {
+        if (req.user.role !== 'owner') {
+            return res.status(403).json({ error: "Access denied. Owners only." });
+        }
         await Transaction.delete(req.params.id);
         res.json({ message: "Transaction deleted successfully" });
     } catch (error) {
