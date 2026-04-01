@@ -21,7 +21,7 @@
                 <button @click="exportToCSV" class="btn-export">
                     <Download :size="16" /> Export CSV
                 </button>
-                <button @click="isModalOpen = true" class="btn-add">
+                <button @click="openAddTransaction" class="btn-add">
                     <Plus :size="18" :strokeWidth="3" /> Add Transaction
                 </button>
             </div>
@@ -125,12 +125,16 @@
 
                     <div v-else class="space-y-md">
                         <div>
-                            <label class="m-label">Update Paid Amount (₱)</label>
-                            <input type="number" class="global-input input-highlight" v-model="selectedTransaction.paid" @input="handleUpdatePayment" />
+                            <label class="m-label" for="edit-paid">Update Paid Amount (₱)</label>
+                            <input id="edit-paid" type="number" class="global-input input-highlight" v-model="selectedTransaction.paid" @input="handleUpdatePayment" />
                         </div>
                         <div>
-                            <label class="m-label">Reference No.</label>
-                            <input class="global-input" v-model="selectedTransaction.refNo" />
+                            <label class="m-label" for="edit-account">Account No.</label>
+                            <input id="edit-account" class="global-input" v-model="selectedTransaction.accountNo" />
+                        </div>
+                        <div>
+                            <label class="m-label" for="edit-ref">Reference No.</label>
+                            <input id="edit-ref" class="global-input" v-model="selectedTransaction.refNo" />
                         </div>
                         <button @click="handleSaveChanges" class="btn-save-full">Save Transaction Updates</button>
                     </div>
@@ -154,46 +158,55 @@
                 </div>
                 <form @submit.prevent="handleAddTransaction" class="grid-2">
                     <div class="col-span-2">
-                        <label class="m-label">Client Name</label>
-                        <input required class="global-input" v-model="formData.name" />
+                        <label class="m-label" for="add-name">Client Name</label>
+                        <input id="add-name" required class="global-input" v-model="formData.name" />
                     </div>
                     <div>
-                        <label class="m-label">Model</label>
-                        <select class="global-input" v-model="formData.model" @change="handleModelChange">
+                        <label class="m-label" for="add-model">Model</label>
+                        <select id="add-model" class="global-input" v-model="formData.model" @change="handleModelChange">
                             <option v-for="item in equipmentList" :key="item.unit_id" :value="item.model">{{ item.brand }} {{ item.model }}</option>
                         </select>
                     </div>
                     <div>
-                        <label class="m-label">Daily Fee (₱)</label>
-                        <input type="number" step="0.01" class="global-input" v-model="formData.fee" />
+                        <label class="m-label" for="add-fee">Daily Fee (₱)</label>
+                        <input id="add-fee" type="number" step="0.01" class="global-input" v-model="formData.fee" />
                     </div>
                     <div>
-                        <label class="m-label">Add-ons</label>
-                        <input class="global-input" v-model="formData.addons" placeholder="Films, Battery, etc." />
+                        <label class="m-label" for="add-addons">Add-ons</label>
+                        <select id="add-addons" class="global-input" v-model="formData.addons">
+                            <option value="">None</option>
+                            <option value="Instax Wide Film 10s">Instax Wide Film 10s (₱600 flat)</option>
+                            <option value="Extra Battery">Extra Battery (₱150 / day)</option>
+                            <option value="SD Card">SD Card (₱100 / day)</option>
+                            <option value="KIMP KP Lavalier">KIMP KP Lavalier (₱150 / day)</option>
+                            <option value="DJI Mic Mini">DJI Mic Mini (₱200 / day)</option>
+                            <option value="SmallRig Clamp + Magic Arm">SmallRig Clamp + Magic Arm (₱120 / day)</option>
+                            <option value="SmallRig Metal Phone Holder">SmallRig Metal Phone Holder (₱80 / day)</option>
+                        </select>
                     </div>
                     <div>
-                        <label class="m-label">Paid (₱)</label>
-                        <input type="number" class="global-input" v-model="formData.paid" />
+                        <label class="m-label" for="add-paid">Paid (₱)</label>
+                        <input id="add-paid" type="number" class="global-input" v-model="formData.paid" />
                     </div>
                     <div>
                         <label class="m-label">Balance</label>
                         <div class="m-input-static">₱{{ (liveBalance || 0).toLocaleString() }}</div>
                     </div>
                     <div>
-                        <label class="m-label">Start Date</label>
-                        <input type="date" required class="global-input" v-model="formData.start" />
+                        <label class="m-label" for="add-start">Start Date</label>
+                        <input id="add-start" type="date" required class="global-input" v-model="formData.start" />
                     </div>
                     <div>
-                        <label class="m-label">End Date</label>
-                        <input type="date" required class="global-input" v-model="formData.end" />
+                        <label class="m-label" for="add-end">End Date</label>
+                        <input id="add-end" type="date" required class="global-input" v-model="formData.end" />
                     </div>
                     <div>
-                        <label class="m-label">Account No.</label>
-                        <input class="global-input" v-model="formData.accountNo" placeholder="e.g. 09XXXXXXXXX" />
+                        <label class="m-label" for="add-account">Account No.</label>
+                        <input id="add-account" class="global-input" v-model="formData.accountNo" placeholder="e.g. 09XXXXXXXXX" />
                     </div>
                     <div>
-                        <label class="m-label">Reference No.</label>
-                        <input class="global-input" v-model="formData.refNo" placeholder="e.g. TXN-000001" />
+                        <label class="m-label" for="add-ref">Reference No.</label>
+                        <input id="add-ref" class="global-input highlight-readonly" v-model="formData.refNo" readonly />
                     </div>
                     <div class="col-span-2 form-summary">
                         <span class="summary-left">Total: ₱{{ (liveTotalCost || 0).toLocaleString() }} ({{ formData.days }} days)</span>
@@ -220,6 +233,12 @@ const endDate = ref("");
 const currentPage = ref(1);
 const isModalOpen = ref(false);
 const showToast = ref(false);
+
+const openAddTransaction = () => {
+    formData.value.refNo = 'REF-' + Math.floor(100000 + Math.random() * 900000);
+    isModalOpen.value = true;
+};
+
 const selectedTransaction = ref(null);
 const activeTab = ref("details");
 const userRole = ref(localStorage.getItem('role') || 'admin');
@@ -252,11 +271,26 @@ const formData = ref({
     accountNo: "", refNo: ""
 });
 
-const liveTotalCost = computed(() => parseFloat(formData.value.fee || 0) * formData.value.days);
-const currentPaid = computed(() => formData.value.paid === "" ? 0 : parseFloat(formData.value.paid));
+const addonCost = computed(() => {
+    if (!formData.value.addons) return 0;
+    if (formData.value.addons.includes('Instax Wide Film 10s')) return 600; // Flat fee
+    
+    // For per-day add-ons:
+    let rate = 0;
+    if (formData.value.addons.includes('Extra Battery')) rate = 150;
+    else if (formData.value.addons.includes('SD Card')) rate = 100;
+    else if (formData.value.addons.includes('KIMP KP Lavalier')) rate = 150;
+    else if (formData.value.addons.includes('DJI Mic Mini')) rate = 200;
+    else if (formData.value.addons.includes('SmallRig Clamp + Magic Arm')) rate = 120;
+    else if (formData.value.addons.includes('SmallRig Metal Phone Holder')) rate = 80;
+
+    return rate * formData.value.days;
+});
+
+const liveTotalCost = computed(() => Number.parseFloat(formData.value.fee || 0) * formData.value.days + addonCost.value);
+const currentPaid = computed(() => formData.value.paid === "" ? 0 : Number.parseFloat(formData.value.paid));
 const liveBalance = computed(() => {
-    const bal = liveTotalCost.value - currentPaid.value;
-    return bal < 0 ? 0 : bal;
+    return Math.max(0, liveTotalCost.value - currentPaid.value);
 });
 
 watch([() => formData.value.start, () => formData.value.end], ([startVal, endVal]) => {
@@ -276,9 +310,35 @@ watch([currentPaid, liveTotalCost], ([paid, total]) => {
     formData.value.status = (paid >= total && total > 0) ? "Full Payment" : "Half Payment";
 });
 
+watch([() => formData.value.model, () => formData.value.days], ([newModel, newDays]) => {
+    let fee = 0;
+    const modelLower = (newModel || '').toLowerCase();
+    
+    if (modelLower.includes('m50') || modelLower.includes('80d')) {
+        if (newDays >= 7) fee = 400;
+        else if (newDays >= 3) fee = 450;
+        else fee = 500;
+    } else if (modelLower.includes('osmo') || modelLower.includes('pocket')) {
+        if (newDays >= 7) fee = 350;
+        else if (newDays >= 3) fee = 400;
+        else fee = 450;
+    } else if (modelLower.includes('mini') || modelLower.includes('drone')) {
+        if (newDays >= 7) fee = 450;
+        else if (newDays >= 3) fee = 500;
+        else fee = 550;
+    } else if (modelLower.includes('instax') || modelLower.includes('printer')) {
+        if (newDays >= 4) fee = 200;
+        else fee = 250;
+    } else {
+        const s = equipmentList.value.find(i => i.model === newModel);
+        fee = s ? s.unit_cost : 0;
+    }
+
+    formData.value.fee = fee;
+}, { immediate: true });
+
 const handleModelChange = () => {
-    const s = equipmentList.value.find(i => i.model === formData.value.model);
-    if (s) formData.value.fee = s.unit_cost || 0;
+    // Model changes are now handled by the watcher combining model and days
 };
 
 const handleAddTransaction = async () => {
@@ -333,6 +393,7 @@ const handleSaveChanges = async () => {
             balance: selectedTransaction.value.balance,
             status: selectedTransaction.value.status,
             refNo: selectedTransaction.value.refNo || "",
+            accountNo: selectedTransaction.value.accountNo || "",
             notes: selectedTransaction.value.notes || ""
         };
         const response = await fetch(`/api/transactions/${selectedTransaction.value.id}`, {
@@ -470,5 +531,6 @@ const internalStyles = `
     .btn-submit { grid-column: span 2; width: 100%; padding: 0.6rem; background: #1E1B18; color: white; border-radius: 0.5rem; font-weight: 900; font-size: 10px; text-transform: uppercase; border: none; cursor: pointer; }
     .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1E1B18; color: white; padding: 1rem 1.5rem; border-radius: 1rem; display: flex; align-items: center; gap: 0.75rem; z-index: 10000; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
     .m-input-static { padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 13px; font-weight: 700; color: #1e293b; }
+    .highlight-readonly { background: #f1f5f9; color: #475569; font-weight: 700; cursor: not-allowed; border: 1px dashed #cbd5e1; }
 `;
 </script>

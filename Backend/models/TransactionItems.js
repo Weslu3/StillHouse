@@ -2,7 +2,7 @@ const db = require('../config/database');
 
 const TransactionItem = {
     add: async (data) => {
-        const { transaction_id, equipment_id, start_date, end_date, add_ons, fee } = data;
+        const { transaction_id, equipment_id, start_date, end_date, add_ons, fee, total } = data;
 
         // 1. Fetch price from equipment using unit_id and unit_cost
         const [equipment] = await db.execute(
@@ -20,7 +20,7 @@ const TransactionItem = {
         // 2. Calculate total cost based on date difference (inclusive of start day)
         const daysDiff = Math.ceil((new Date(end_date) - new Date(start_date)) / (1000 * 60 * 60 * 24));
         const days = (daysDiff >= 0 ? daysDiff : 0) + 1;
-        const total_cost = days * daily_fee;
+        const total_cost = total !== undefined ? parseFloat(total) : days * daily_fee;
 
         // 3. Insert into transaction_items using the custom transaction_id
         const query = `

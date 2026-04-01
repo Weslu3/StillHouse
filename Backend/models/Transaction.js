@@ -15,15 +15,16 @@ const Transaction = {
     create: async (data) => {
         const {
             customer_id, payment_method, payment_status,
-            security_deposit = 0, balance = 0, created_by // <-- Added created_by
+            security_deposit = 0, balance = 0, created_by,
+            account_no = '', reference_no = ''
         } = data;
 
         const customId = generateTransactionId();
 
         const query = `
             INSERT INTO transactions 
-            (transaction_id, customer_id, transaction_date, payment_method, payment_status, security_deposit, balance, created_by)
-            VALUES (?, ?, NOW(), ?, ?, ?, ?, ?)`;
+            (transaction_id, customer_id, transaction_date, payment_method, payment_status, security_deposit, balance, created_by, account_no, reference_no)
+            VALUES (?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?)`;
 
         await db.execute(query, [
             customId,
@@ -32,7 +33,9 @@ const Transaction = {
             payment_status,
             security_deposit,
             balance,
-            created_by // <-- Saving the Maker's ID
+            created_by, // <-- Saving the Maker's ID
+            account_no,
+            reference_no
         ]);
 
         return customId;
@@ -47,7 +50,7 @@ const Transaction = {
                 c.full_name AS name,
                 e.model AS model,
                 ti.add_ons AS addOns,
-                e.unit_cost AS daily,
+                ti.daily_rental_fee AS daily,
                 ti.total_cost AS total,
                 DATEDIFF(ti.end_date, ti.start_date) + 1 AS days
             FROM transactions t
@@ -93,7 +96,7 @@ const Transaction = {
                 c.full_name AS name,
                 e.model AS model,
                 ti.add_ons AS addons,
-                e.unit_cost AS fee,
+                ti.daily_rental_fee AS fee,
                 ti.total_cost AS total,
                 DATEDIFF(ti.end_date, ti.start_date) + 1 AS days,
                 DATE_FORMAT(ti.start_date, '%Y-%m-%d') as start,
@@ -102,8 +105,8 @@ const Transaction = {
                 (ti.total_cost - t.balance) as paid,
                 t.balance as balance,
                 t.payment_status as status,
-                'N/A' as accountNo,
-                'N/A' as refNo,
+                t.account_no as accountNo,
+                t.reference_no as refNo,
                 u.username AS inputBy
             FROM transactions t
             JOIN customers c ON t.customer_id = c.customer_id
@@ -118,13 +121,24 @@ const Transaction = {
 
     // --- 4. UPDATE TRANSACTION PAYMENT ---
     updatePayment: async (id, data) => {
-        const { paid, balance, status } = data;
-        const query = `
-            UPDATE transactions 
-            SET balance = ?, payment_status = ? 
-            WHERE transaction_id = ?`;
+        const { balance, status, refNo, accountNo } = data;
+        
+        let query = `UPDATE transactions SET balance = ?, payment_status = ?`;
+        let params = [balance, status];
 
-        await db.execute(query, [balance, status, id]);
+        if (refNo !== undefined) {
+            query += `, reference_no = ?`;
+            params.push(refNo);
+        }
+        if (accountNo !== undefined) {
+            query += `, account_no = ?`;
+            params.push(accountNo);
+        }
+
+        query += ` WHERE transaction_id = ?`;
+        params.push(id);
+
+        await db.execute(query, params);
 
         return id;
     },

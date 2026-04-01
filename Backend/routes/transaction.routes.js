@@ -28,9 +28,12 @@ router.post('/add', verifyToken, async (req, res) => {
             model,        // Frontend sends "Model" name
             add_ons,
             fee,
+            total,
             payment_status = 'Paid',
             security_deposit = 0,
-            balance = 0
+            balance = 0,
+            accountNo = '',
+            refNo = ''
         } = req.body;
 
         if (!name || !model || !start_date || !end_date || !payment_method) {
@@ -55,7 +58,9 @@ router.post('/add', verifyToken, async (req, res) => {
             payment_status,
             security_deposit,
             balance,
-            created_by
+            created_by,
+            account_no: accountNo,
+            reference_no: refNo
         });
 
         const itemId = await TransactionItem.add({
@@ -64,7 +69,8 @@ router.post('/add', verifyToken, async (req, res) => {
             start_date,
             end_date,
             add_ons,
-            fee
+            fee,
+            total
         });
 
         res.status(201).json({
