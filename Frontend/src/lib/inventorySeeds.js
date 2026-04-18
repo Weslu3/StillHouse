@@ -105,15 +105,15 @@ export const INVENTORY_SEEDS = {
   lenses: [
     {
       id: "canon-efm-22",
-      icon: "icons/22.png",
-      name: "EF-M 22mm f/2",
+      icon: "icons/22mm lense.png",
+      name: "EF-M 22mm prime lens",
       sub: "Canon prime lens",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "L-001",
         brand: "Canon",
-        model: "EF-M 22mm f/2",
+        model: "EF-M 22mm prime lens",
         type: "Prime Lens",
         purchased: "May, 2024",
         price: "₱100 / day | ₱200 / day",
@@ -124,15 +124,15 @@ export const INVENTORY_SEEDS = {
     },
     {
       id: "canon-ef-50",
-      icon: "icons/50.png",
-      name: "EF 50mm f/1.8",
+      icon: "icons/50mm lense.png",
+      name: "EF 50 mm prime lens",
       sub: "Canon prime lens",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "L-002",
         brand: "Canon",
-        model: "EF 50mm f/1.8",
+        model: "EF 50 mm prime lens",
         type: "Prime Lens",
         purchased: "June, 2024",
         price: "₱100 / day | ₱200 / day",
@@ -144,15 +144,15 @@ export const INVENTORY_SEEDS = {
     },
     {
       id: "canon-efm-55-200",
-      icon: "icons/55.png",
-      name: "EF-M 55–200mm",
+      icon: "icons/55mm lense.png",
+      name: "EF-M 55 - 200mm zoom lens",
       sub: "Canon zoom lens",
       status: "Unavailable",
       maintenance: [],
       info: {
         unitNo: "L-003",
         brand: "Canon",
-        model: "EF-M 55–200mm",
+        model: "EF-M 55 - 200mm zoom lens",
         type: "Zoom Lens",
         purchased: "July, 2024",
         price: "₱100 / day | ₱200 / day",
@@ -163,15 +163,15 @@ export const INVENTORY_SEEDS = {
     },
     {
       id: "canon-ef-75-300",
-      icon: "icons/75.png",
-      name: "EF 75–300mm",
+      icon: "icons/75mm lense.png",
+      name: "EF 75 - 300mm zoom lens",
       sub: "Canon zoom lens",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "L-004",
         brand: "Canon",
-        model: "EF 75–300mm",
+        model: "EF 75 - 300mm zoom lens",
         type: "Zoom Lens",
         purchased: "August, 2024",
         price: "₱100 / day | ₱200 / day",
@@ -184,16 +184,16 @@ export const INVENTORY_SEEDS = {
 
   tripods: [
     {
-      id: "manfrotto-compact",
+      id: "5000-b-tripod",
       icon: "icons/t1.png",
-      name: "Manfrotto Compact",
-      sub: "Lightweight tripod",
+      name: "5000 b tripod",
+      sub: "Meingrafie tripod",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "T-1001",
-        brand: "Manfrotto",
-        model: "Compact",
+        brand: "Meingrafie",
+        model: "5000 b tripod",
         type: "Tripod",
         purchased: "June, 2024",
         price: "₱150 / day",
@@ -203,16 +203,16 @@ export const INVENTORY_SEEDS = {
       ]
     },
     {
-      id: "sirui-travel",
+      id: "tt53-tripod",
       icon: "icons/t2.png",
-      name: "Sirui Travel",
-      sub: "Portable tripod",
+      name: "tt53 tripod",
+      sub: "Ulanzi tripod",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "T-1002",
-        brand: "Sirui",
-        model: "Travel",
+        brand: "Ulanzi",
+        model: "tt53 tripod",
         type: "Tripod",
         purchased: "August, 2024",
         price: "₱180 / day",
@@ -220,6 +220,40 @@ export const INVENTORY_SEEDS = {
       history: [
         { days: "03", code: "#TP01018", date: "Mar 12 - Mar 14", status: "Completed", start: "2026-03-12", end: "2026-03-14" },
       ]
+    },
+    {
+      id: "mt16-tripod",
+      icon: "icons/t3.png",
+      name: "mt-16 mini tripod",
+      sub: "Ulanzi mini tripod",
+      status: "Available",
+      maintenance: [],
+      info: {
+        unitNo: "T-1003",
+        brand: "Ulanzi",
+        model: "mt-16 mini tripod",
+        type: "Tripod",
+        purchased: "August, 2024",
+        price: "₱100 / day",
+      },
+      history: []
+    },
+    {
+      id: "vt20-tripod",
+      icon: "icons/t4.png",
+      name: "vt20 mini tripod",
+      sub: "Smallrig tripod",
+      status: "Available",
+      maintenance: [],
+      info: {
+        unitNo: "T-1004",
+        brand: "Smallrig",
+        model: "vt20 mini tripod",
+        type: "Tripod",
+        purchased: "August, 2024",
+        price: "₱250 / day",
+      },
+      history: []
     }
   ],
 
@@ -227,15 +261,15 @@ export const INVENTORY_SEEDS = {
     {
       id: "instax-link-wide",
       icon: "icons/p1.png",
-      name: "Instax Link Wide",
-      sub: "Instant printer",
+      name: "wide printer",
+      sub: "Instax Link Wide",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "P-2001",
-        brand: "Fujifilm",
-        model: "Instax Link Wide",
-        type: "Instant Printer",
+        brand: "Instax",
+        model: "wide printer",
+        type: "Printer",
         purchased: "June, 2024",
         price: "₱250 / day",
       },
@@ -249,14 +283,14 @@ export const INVENTORY_SEEDS = {
     {
       id: "kimp-kp-lav",
       icon: "icons/a1.png",
-      name: "KIMP KP Lavalier",
+      name: "Kp Mic",
       sub: "Wireless lapel",
       status: "Available",
       maintenance: [],
       info: {
         unitNo: "A-3001",
         brand: "KIMP",
-        model: "KP Lavalier",
+        model: "Kp Mic",
         type: "Wireless Microphone",
         purchased: "June, 2024",
         price: "₱150 / day",

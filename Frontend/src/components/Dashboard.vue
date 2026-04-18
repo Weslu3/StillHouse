@@ -56,6 +56,20 @@
             </div>
           </div>
         </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px">
+            Under Maintenance
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <div v-if="maintenanceItems.length === 0" style="color:var(--muted); font-size:13px">No items currently under maintenance.</div>
+            <div v-for="m in maintenanceItems.slice(0,5)" :key="m.unit_id" style="display:flex; justify-content:space-between; align-items:center">
+              <div style="font-size:13px"><strong>{{ m.brand }}</strong> {{ m.model }}</div>
+              <div class="status-badge status-orange" style="margin:0"><div class="status-dot"></div>Maintenance</div>
+            </div>
+          </div>
+        </div>
+        
         <div class="card" v-if="userRole === 'owner'">
           <div class="card-title" style="margin-bottom:8px">
             System Log-ins
@@ -213,6 +227,7 @@ const userRole = ref('');
 const loginLogs = ref([]);
 
 const userInitial = computed(() => displayName.value.charAt(0).toUpperCase());
+const maintenanceItems = computed(() => allEquipment.value.filter(eq => eq.status === 'Under Maintenance'));
 
 onMounted(() => {
   const loggedInUser = localStorage.getItem('currentUser');
@@ -428,6 +443,11 @@ function isDue(dueDateStr) {
   color: #10b981;
   background: #ecfdf5;
 }
+.status-orange {
+  color: #ea580c;
+  background: #ffedd5;
+}
+.status-orange .status-dot { background: #ea580c; }
 .status-green .status-dot { background: #10b981; }
 .status-dot {
   width: 6px;

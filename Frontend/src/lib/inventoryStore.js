@@ -1,4 +1,5 @@
 // src/lib/inventoryStore.js
+import { INVENTORY_SEEDS } from './inventorySeeds.js';
 
 function getHeaders() {
   const token = localStorage.getItem('token');
@@ -21,12 +22,23 @@ export async function getItems(category) {
       const safeId = dbItem.unit_id ? dbItem.unit_id : 0; 
       const formattedId = "ID#" + String(safeId).padStart(3, '0');
 
+      // Attempt to map an icon from local seeds
+      const seedCat = INVENTORY_SEEDS[category] || INVENTORY_SEEDS['accessories'] || [];
+      const dbModelLower = String(dbItem.model || '').toLowerCase();
+      const matchedSeed = seedCat.find(s => {
+        const sNameLower = String(s.name || '').toLowerCase();
+        const sModelLower = String(s.info?.model || '').toLowerCase();
+        return sNameLower.includes(dbModelLower) || dbModelLower.includes(sNameLower) ||
+               sModelLower.includes(dbModelLower) || dbModelLower.includes(sModelLower);
+      });
+      const iconPath = matchedSeed ? (matchedSeed.icon.startsWith('/') ? matchedSeed.icon : '/' + matchedSeed.icon) : '';
+
       return {
         id: dbItem.unit_id,
         name: dbItem.model,
         sub: dbItem.brand,
         status: dbItem.status,
-        icon: '', // Optionally map an icon if stored
+        icon: iconPath,
         info: {
           unitNo: formattedId,
           brand: dbItem.brand,

@@ -4,7 +4,7 @@
   "scripts": {
     "backend": "cd Backend && nodemon server.js",
     "frontend": "cd Frontend && npm run dev",
-    "dev": "concurrently \"npm run backend\" \"npm run frontend\""
+    "dev": "concurrently --kill-others \"npm run backend\" \"npm run frontend\""
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

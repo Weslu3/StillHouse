@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router' // Import useRoute
 import Sidebar from './components/Sidebar.vue'
 import Dashboard from './components/Dashboard.vue' 
@@ -40,6 +40,13 @@ const isAuthPage = computed(() => {
 
 const activePage = ref('dashboard') 
 const modalUnit = ref(null)
+
+onMounted(() => {
+  // Send heartbeat every 3 seconds to keep backend alive
+  setInterval(() => {
+    fetch('/api/heartbeat').catch(() => {});
+  }, 3000);
+});
 
 window.__openUnitModal = (unit) => {
   modalUnit.value = unit

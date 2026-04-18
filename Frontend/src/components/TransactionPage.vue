@@ -164,7 +164,7 @@
                     <div>
                         <label class="m-label" for="add-model">Model</label>
                         <select id="add-model" class="global-input" v-model="formData.model" @change="handleModelChange">
-                            <option v-for="item in equipmentList" :key="item.unit_id" :value="item.model">{{ item.brand }} {{ item.model }}</option>
+                            <option v-for="item in rentableEquipment" :key="item.unit_id" :value="item.model">{{ item.brand }} {{ item.model }}</option>
                         </select>
                     </div>
                     <div>
@@ -245,6 +245,7 @@ const userRole = ref(localStorage.getItem('role') || 'admin');
 
 const itemsPerPage = 10;
 const equipmentList = ref([]);
+const rentableEquipment = computed(() => equipmentList.value.filter(eq => !['Under Maintenance', 'Missing', 'Retired'].includes(eq.status)));
 const transactions = ref([]);
 
 const loadData = async () => {

@@ -81,12 +81,12 @@ const Equipment = {
             WHERE unit_id = ?`;
 
         const [result] = await db.execute(query, [
-            data.brand,
-            data.model || data.name,
-            data.type,
-            data.unit_cost,
-            data.date_purchased || data.purchased,
-            data.status,
+            data.brand || '',
+            data.model || data.name || '',
+            data.type || '',
+            data.unit_cost !== undefined ? data.unit_cost : (data.pricePerDay || 0),
+            data.date_purchased || data.purchased || new Date(),
+            data.status || 'Available',
             unit_id
         ]);
 
