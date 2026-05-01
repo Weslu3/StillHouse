@@ -80,18 +80,31 @@ router.put("/:id", verifyToken, (req, res) => {
   }
   const unitId = req.params.id;
 
-  // Kunin ang bagong data galing sa Postman
   const { category_id, brand, model, type, status, date_purchased, unit_cost, daily_rental_rate } = req.body;
 
   const sql = `
     UPDATE Equipment 
-    SET category_id=?, brand=?, model=?, type=?, status=?, date_purchased=?, unit_cost=?, daily_rental_rate=?
+    SET category_id=COALESCE(?, category_id), 
+        brand=COALESCE(?, brand), 
+        model=COALESCE(?, model), 
+        type=COALESCE(?, type), 
+        status=COALESCE(?, status), 
+        date_purchased=COALESCE(?, date_purchased), 
+        unit_cost=COALESCE(?, unit_cost), 
+        daily_rental_rate=COALESCE(?, daily_rental_rate)
     WHERE unit_id = ?
   `;
 
   const values = [
-    category_id, brand, model, type, status, date_purchased, unit_cost, daily_rental_rate,
-    unitId // Ito ang pang-siyam na variable para sa WHERE clause
+    category_id !== undefined ? category_id : null,
+    brand !== undefined ? brand : null,
+    model !== undefined ? model : null,
+    type !== undefined ? type : null,
+    status !== undefined ? status : null,
+    date_purchased !== undefined ? date_purchased : null,
+    unit_cost !== undefined ? unit_cost : null,
+    daily_rental_rate !== undefined ? daily_rental_rate : null,
+    unitId
   ];
 
   db.query(sql, values, (err, result) => {

@@ -119,7 +119,29 @@ const Transaction = {
         return rows;
     },
 
-    // --- 4. UPDATE TRANSACTION PAYMENT ---
+    // --- 4. GET EQUIPMENT HISTORY ---
+    getEquipmentHistory: async (equipment_id) => {
+        const query = `
+            SELECT 
+                t.transaction_id as code,
+                DATE_FORMAT(t.transaction_date, '%b %d, %Y') as date,
+                DATEDIFF(ti.end_date, ti.start_date) + 1 as days,
+                DATE_FORMAT(ti.start_date, '%Y-%m-%d') as start,
+                DATE_FORMAT(ti.end_date, '%Y-%m-%d') as end,
+                CASE 
+                    WHEN t.payment_status = 'Paid' THEN 'Completed'
+                    ELSE 'Ongoing'
+                END as status
+            FROM transactions t
+            JOIN transaction_items ti ON t.transaction_id = ti.transaction_id
+            WHERE ti.equipment_id = ?
+            ORDER BY t.transaction_date DESC`;
+        
+        const [rows] = await db.execute(query, [equipment_id]);
+        return rows;
+    },
+
+    // --- 5. UPDATE TRANSACTION PAYMENT ---
     updatePayment: async (id, data) => {
         const { balance, status, refNo, accountNo } = data;
         

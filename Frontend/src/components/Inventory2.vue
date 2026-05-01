@@ -326,7 +326,6 @@
                     class="global-input"
                     type="month"
                     v-model="form.purchased"
-                    required
                   />
                 </div>
                 <div class="field"><label>Rental Price</label><input class="global-input" v-model.number="form.pricePerDay" type="number" required /></div>
@@ -365,7 +364,7 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { getItems, addInventoryItem, updateInventoryItem, deleteInventoryItem, getMaintenance, addMaintenanceRecord, updateMaintenanceRecord, deleteMaintenanceRecord } from '../lib/inventoryStore'
+import { getItems, addInventoryItem, updateInventoryItem, deleteInventoryItem, getMaintenance, addMaintenanceRecord, updateMaintenanceRecord, deleteMaintenanceRecord, getEquipmentHistory } from '../lib/inventoryStore'
 
 const props = defineProps({ category: { type: String, default: 'cameras' } })
 const emit = defineEmits(['back'])
@@ -424,7 +423,10 @@ async function loadData() {
     if (!activeId.value || !itemsList.value.find(x => x.id === activeId.value)) {
       activeId.value = itemsList.value[0].id
     }
-    if (activeId.value) await loadMaintenance(activeId.value)
+    if (activeId.value) {
+      await loadMaintenance(activeId.value)
+      await loadHistory(activeId.value)
+    }
   } else {
     activeId.value = null
   }
@@ -434,6 +436,13 @@ async function loadMaintenance(id) {
   const item = itemsList.value.find(x => x.id === id)
   if (item) {
     item.maintenance = await getMaintenance(id)
+  }
+}
+
+async function loadHistory(id) {
+  const item = itemsList.value.find(x => x.id === id)
+  if (item) {
+    item.history = await getEquipmentHistory(id)
   }
 }
 
@@ -452,6 +461,7 @@ async function select(id) {
   selectedDate.value = null
   currentTab.value = 'details'
   await loadMaintenance(id)
+  await loadHistory(id)
 }
 
 /* Maintenance Logic */
@@ -550,7 +560,12 @@ function statusPillClass(status) {
   if (s.includes('maintenance')) return 'warn'
   return ''
 }
-function smallPillClass(status) { return (status || '').toLowerCase().includes('cancel') ? 'red' : 'blue' }
+function smallPillClass(status) {
+  const s = (status || '').toLowerCase()
+  if (s.includes('cancel') || s.includes('unpaid') || s.includes('missing')) return 'red'
+  if (s.includes('ongoing') || s.includes('pending') || s.includes('maintenance')) return 'warn'
+  return 'green' // completed or paid
+}
 
 /* Calendar Logic */
 const selectedDate = ref(null)
@@ -602,7 +617,8 @@ function openEditItem(){
   itemModal.open=true; itemModal.mode='edit'; itemModal.editId=activeId.value
   const it = activeItem.value
   const purchasedVal = parseToMonthInput(it.info.purchased) || ''
-  Object.assign(form, { icon: it.icon, unitNo: it.info.unitNo, brand: it.info.brand, name: it.name, sub: it.sub, type: it.info.type, status: it.status, purchased: purchasedVal, pricePerDay: parseInt(String(it.info.price).replace(/\D/g,'')) })
+  const parsedPrice = parseFloat(String(it.info.price).replace(/[^\d.]/g, '')) || 0
+  Object.assign(form, { icon: it.icon, unitNo: it.info.unitNo, brand: it.info.brand, name: it.name, sub: it.sub, type: it.info.type, status: it.status, purchased: purchasedVal, pricePerDay: parsedPrice })
 }
 function closeItemModal(){ itemModal.open = false }
 function onPhoto(e){

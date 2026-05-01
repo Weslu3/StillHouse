@@ -18,6 +18,17 @@ router.get('/all', verifyToken, async (req, res) => {
     }
 });
 
+// GET history for specific equipment
+router.get('/history/:equipment_id', verifyToken, async (req, res) => {
+    try {
+        const history = await Transaction.getEquipmentHistory(req.params.equipment_id);
+        res.json(history);
+    } catch (error) {
+        console.error("Fetch Equipment History Error:", error.message);
+        res.status(500).json({ error: "Failed to fetch equipment history" });
+    }
+});
+
 router.post('/add', verifyToken, async (req, res) => {
     try {
         const {

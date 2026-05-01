@@ -45,7 +45,7 @@ export async function getItems(category) {
           model: dbItem.model,
           type: dbItem.type,
           purchased: dbItem.purchase_date,
-          price: `₱${dbItem.unit_cost} / day`
+          price: `₱${dbItem.daily_rental_rate > 0 ? dbItem.daily_rental_rate : dbItem.unit_cost} / day`
         },
         maintenance: [], // We will load this separately when an item is selected
         history: [] // Left blank as history comes from transactions
@@ -59,10 +59,21 @@ export async function getItems(category) {
 
 export async function addInventoryItem(category, item) {
   try {
+    const categoryMap = { cameras: 1, lenses: 2, accessories: 3, tripods: 4, printer: 5, addons: 6 };
+    const payload = {
+      category_id: categoryMap[category] || 1,
+      brand: item.info?.brand || '',
+      model: item.name || item.info?.name || '',
+      type: item.info?.type || '',
+      status: item.status || 'Available',
+      date_purchased: item.info?.purchased || null,
+      daily_rental_rate: item.info?.pricePerDay || 0
+    };
+
     const res = await fetch(`/api/equipment`, {
       method: 'POST',
       headers: getHeaders(),
-      body: JSON.stringify(item.info)
+      body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error('Failed to add equipment');
     return await res.json();
@@ -77,8 +88,14 @@ export async function updateInventoryItem(category, id, patch) {
     // If we're updating maintenance array locally, ignore it here, backend handles it
     if (patch.maintenance) return;
 
-    // We merge the frontend "info" with status to send to backend
-    const payload = { ...patch.info, status: patch.status };
+    const payload = {
+      brand: patch.info?.brand,
+      model: patch.name || patch.info?.name,
+      type: patch.info?.type,
+      status: patch.status,
+      date_purchased: patch.info?.purchased,
+      daily_rental_rate: patch.info?.pricePerDay
+    };
 
     const res = await fetch(`/api/equipment/${id}`, {
       method: 'PUT',
@@ -160,6 +177,17 @@ export async function deleteMaintenanceRecord(id) {
   } catch (err) {
     console.error(err);
     return false;
+  }
+}
+
+export async function getEquipmentHistory(equipment_id) {
+  try {
+    const res = await fetch(`/api/transactions/history/${equipment_id}`, { headers: getHeaders() });
+    if (!res.ok) throw new Error('Failed to fetch equipment history');
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+    return [];
   }
 }
 

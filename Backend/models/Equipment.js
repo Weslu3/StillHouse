@@ -42,7 +42,7 @@ const Equipment = {
         const dbType = typeMap[category];
 
         // Ensure we are selecting 'model' so the frontend can display the name
-        let query = "SELECT unit_id, brand, model, type, unit_cost, date_purchased as purchase_date, status FROM equipment";
+        let query = "SELECT unit_id, brand, model, type, unit_cost, date_purchased as purchase_date, status, daily_rental_rate FROM equipment";
         let params = [];
 
         if (dbType) {
@@ -58,14 +58,15 @@ const Equipment = {
     create: async (data) => {
         const query = `
             INSERT INTO equipment 
-            (brand, model, type, unit_cost, date_purchased, status)
-            VALUES (?, ?, ?, ?, ?, ?)`;
+            (brand, model, type, unit_cost, daily_rental_rate, date_purchased, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?)`;
 
         const [result] = await db.execute(query, [
             data.brand,
             data.model || data.name, // Use model if name is empty
             data.type,
-            data.unit_cost || 0,
+            data.unit_cost !== undefined ? data.unit_cost : 0,
+            data.daily_rental_rate !== undefined ? data.daily_rental_rate : (data.pricePerDay || 0),
             data.date_purchased || data.purchased,
             data.status || 'Available'
         ]);
@@ -77,14 +78,15 @@ const Equipment = {
     update: async (unit_id, data) => {
         const query = `
             UPDATE equipment 
-            SET brand = ?, model = ?, type = ?, unit_cost = ?, date_purchased = ?, status = ?
+            SET brand = ?, model = ?, type = ?, unit_cost = ?, daily_rental_rate = ?, date_purchased = ?, status = ?
             WHERE unit_id = ?`;
 
         const [result] = await db.execute(query, [
             data.brand || '',
             data.model || data.name || '',
             data.type || '',
-            data.unit_cost !== undefined ? data.unit_cost : (data.pricePerDay || 0),
+            data.unit_cost !== undefined ? data.unit_cost : 0,
+            data.daily_rental_rate !== undefined ? data.daily_rental_rate : (data.pricePerDay || 0),
             data.date_purchased || data.purchased || new Date(),
             data.status || 'Available',
             unit_id
